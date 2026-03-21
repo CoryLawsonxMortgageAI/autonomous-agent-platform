@@ -1,0 +1,14 @@
+[build]
+builder = "nixpacks"
+buildCommand = "npm run build"
+startCommand = "npm start"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 10
+restartPolicyMaxRetries = 3
+
+[[services]]
+name = "agent-platform"
+protocol = "http"
+port = 3000
